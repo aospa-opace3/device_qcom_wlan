@@ -28,11 +28,13 @@ TARGET_MULTI_WLAN := true
 WPA := wpa_cli
 
 # Package chip specific ko files if TARGET_WLAN_CHIP is defined.
+ifeq ($(TARGET_USES_KERNEL_PLATFORM), true)
 ifneq ($(TARGET_WLAN_CHIP),)
 	PRODUCT_PACKAGES += $(foreach chip, $(TARGET_WLAN_CHIP), $(WLAN_CHIPSET)_$(chip).ko)
 else
 	PRODUCT_PACKAGES += $(WLAN_CHIPSET)_wlan.ko
 endif
+endif # TARGET_USES_KERNEL_PLATFORM
 PRODUCT_PACKAGES += wifilearner
 PRODUCT_PACKAGES += $(WPA)
 PRODUCT_PACKAGES += qsh_wifi_test
@@ -84,6 +86,7 @@ TARGET_USES_NO_FW_QMI_CLIENT := true
 #Disable DMS MAC address feature in cnss-daemon
 TARGET_USES_NO_DMS_QMI_CLIENT := true
 
+ifeq ($(TARGET_USES_KERNEL_PLATFORM), true)
 WLAN_PLATFORM_KBUILD_OPTIONS := CONFIG_CNSS_OUT_OF_TREE=y CONFIG_CNSS2=m \
 				CONFIG_CNSS2_QMI=y CONFIG_CNSS_QMI_SVC=m \
 				CONFIG_CNSS_PLAT_IPC_QMI_SVC=m \
@@ -98,6 +101,7 @@ PRODUCT_PACKAGES += wlan_firmware_service.ko
 PRODUCT_PACKAGES += cnss_nl.ko
 PRODUCT_PACKAGES += cnss_prealloc.ko
 PRODUCT_PACKAGES += cnss_utils.ko
+endif # TARGET_USES_KERNEL_PLATFORM
 
 ifneq ($(TARGET_WLAN_CHIP),)
 
